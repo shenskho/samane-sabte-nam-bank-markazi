@@ -1,0 +1,210 @@
+.exam-list {
+  width: 90%;
+  // max-height: 85vh;
+  margin: 30px auto 0;
+ 
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  .exam-select {
+    height: 36px;
+    font-size: 14px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+    width: 25%;
+    margin-bottom: 10px;
+  }
+
+  .filters {
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .exam-table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      th,
+      td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+      }
+
+      th {
+        background: #f4f4f4;
+      }
+
+      .result.pass {
+        background-color: #4caf4fc4; // سبز
+        color: white;
+        padding: 5px;
+        border-radius: 4px;
+        text-align: center;
+      }
+
+      .result.failed {
+        background-color: #f44336d1; // قرمز
+        color: white;
+        padding: 5px;
+        border-radius: 4px;
+        text-align: center;
+      }
+      .result.absent {
+        background-color: #ebe8e8d1; // قرمز
+        color: rgb(0, 0, 0);
+        padding: 5px;
+        border-radius: 4px;
+        text-align: center;
+      }
+
+      .status {
+        padding: 5px;
+        border-radius: 4px;
+        text-align: center;
+      }
+
+      .status.در\ انتظار {
+        background-color: #ffeb3b; // زرد
+        color: #333;
+      }
+
+      .status.برگزار\ شده {
+        background-color: #2196f3; // آبی
+        color: white;
+      }
+
+      .status.لغو\ شده {
+        background-color: #9e9e9e; // خاکستری
+        color: white;
+      }
+    }
+  }
+}
+
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms ease-in-out, transform 500ms ease-in-out;
+}
+.fade-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-exit-active {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms ease-in-out, transform 500ms ease-in-out;
+}
+
+.not-found{
+  
+color: #075f92;
+}
+.not-found-container{
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+  margin: 30px;
+  align-items: center;
+  border-radius: 15px;
+  margin-top: 50px;
+  border:  2px solid  #2196f3;
+  height: 50vh;
+}
+.printBtn{
+  color: white;
+  background-color: #2196f3 !important;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border: 1px solid  #2196f3 !important;
+}
+
+.bank-logo{
+  width: 120px !important;
+}
+.resid-person-image{
+  width: 120px;
+}
+.resid-content{
+  font-size: 14px;
+  color: #272727;
+}
+.text-left{
+  text-align: left  !important;
+}
+@page {
+  size: A4;         /* Set paper size to A4 */
+  margin: 10mm;     /* Adjust margins as needed (smaller margins = more content fits) */
+}
+
+
+@media print {
+    body, html {
+    width: 210mm;    /* A4 width */
+    height: 297mm;   /* A4 height */
+    margin: 0;       /* Remove default margin/padding */
+    padding: 0;
+  }
+
+  /* Make your main container fill the page */
+  #print-container {
+    width: 100%;
+    height: 100%;
+    /* optional: add box-sizing */
+    box-sizing: border-box;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+.bank-logo{
+  width: 120px !important;
+}
+.resid-person-image {
+    width: 100px !important;
+  
+    object-fit: cover !important;
+    // border-radius: 50% !important;
+  }
+
+.resid-content{
+  font-size: 14px;
+  color: #272727;
+}
+.text-left{
+  text-align: left  !important;
+}
+  .receipt-modal, .receipt-modal * {
+    visibility: visible !important;
+  }
+
+  .receipt-modal {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .printBtn,
+  .backBtnLink {
+    display: none !important;
+  }
+}
