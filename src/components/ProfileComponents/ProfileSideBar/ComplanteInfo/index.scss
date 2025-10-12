@@ -1,0 +1,67 @@
+.heder-title{
+    color: #414040 !important;
+}
+.user-requesr{
+    color: #0c1398;
+}
+.user-requesr-box{
+    color: #0c1398;
+     border: 1px solid rgba(127, 126, 126, 0.551);
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+    padding: 1rem;
+  
+}
+
+.operaitor-requesr{
+    color: green;
+}
+.request-card{
+    background-color: white !important;
+    border: 0;
+    box-shadow: 0 0 10px rgba(49, 49, 49, 0.211);
+    margin: 2rem  !important;
+}
+.operaitor-requesr-answare{
+    border: 1px solid rgba(127, 126, 126, 0.551);
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+    padding: 1rem;
+    color: #028e38;
+    
+}
+
+.ticket-btn{
+    background-color: #044eaf;
+    color: white;
+  max-width: 500px;
+}
+.text-left{
+    text-align: left ;
+}
+.answred{
+    color: #11aa38 !important;
+       border: 2px solid #11aa38;
+    border-radius: 50px;
+    padding: 5px;
+}
+.in-prog{
+    color: #abab01 !important;
+    border: 2px solid #abab01;
+ border-radius: 50px;
+    padding: 5px;
+}
+.more-options{
+    color: #044eaf !important;
+}
+/* اطمینان از بک‌دراپ درست برای MUI */
+.MuiBackdrop-root {
+  background-color: rgba(0,0,0,0.5) !important;
+}
+
+/* اطمینان از سفید بودن محتوای مودال */
+.MuiDialog-paper {
+  background-color: #fff !important;
+}

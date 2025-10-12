@@ -1,7 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 import { AuthProvider } from "./AuthContext";
-import { ModalProvider, useModal } from "./contexts/ModalContext";
 import ExamInfo from "./pages/ExamInfo/ExamInfo";
 import ExamSignUpForm from "./pages/ExamSignUpForm/ExamSignUpForm";
 import Home from "./pages/HomePage/Home";
@@ -24,10 +23,28 @@ import ApplicantCart from "./components/SignUpFormComp/SignUpStepper/ApplicantCa
 import NotFound from "./components/notFound";
 import VerifylogIn from "./pages/VerifyLogIn/LogIn";
 import { useEffect } from "react";
-import { Modal, Button } from "react-bootstrap";
-import RepairModal from "./components/GlobalModal/RepairModal";
 
-function AppContent() {
+function App() {
+  // useEffect(() => {
+  //   const handleBeforeUnload = (e) => {
+  //     // ✅ تابع موردنظر اینجاست
+  //     console.log('کاربر داره صفحه رو ترک می‌کنه');
+  //     // یا مثلا:
+  //     // navigator.sendBeacon('/api/leave', JSON.stringify({ userId: 123 }));
+  //     alert("داره میره")
+
+  //     // اگه بخوای هشدار نشون بدی (قدیمی):
+  //     // e.preventDefault();
+  //     // e.returnValue = '';
+  //   };
+
+  //   window.addEventListener('beforeunload', handleBeforeUnload);
+
+  //   return () => {
+  //     window.removeEventListener('beforeunload', handleBeforeUnload);
+  //   };
+  // }, []);
+
   return (
     <AuthProvider>
       <Routes>
@@ -100,18 +117,7 @@ function AppContent() {
         {/* Catch-all route for 404s */}
         <Route path="*" element={<NotFound />} />
       </Routes>
-      
-      {/* Global Modal */}
-      <RepairModal />
     </AuthProvider>
-  );
-}
-
-function App() {
-  return (
-    <ModalProvider>
-      <AppContent />
-    </ModalProvider>
   );
 }
 

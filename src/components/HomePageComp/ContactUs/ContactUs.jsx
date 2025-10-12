@@ -15,14 +15,14 @@ const ContactUs = () => {
             </div>
           </div>
 
-          <div className="info-card">
+          {/* <div className="info-card">
             <div className="infoCardTitle">
               <span className="icon"> نشانی: 📍</span>
               <span className="text">
                 فردیس، حافظیه شمالی،خیابان گلستان ۴۲ـ خیابان شهید سپهبد قاسم سلیمانی ـ پلاک ۱۹۷۲ـ طبقه همکف
               </span>
             </div>
-          </div>
+          </div> */}
 
 
 

@@ -9,6 +9,8 @@ const Receipt = () => {
   const [varifyData, SetvarifyData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [personalImage, setPersonalImage] = useState("");
+   const [ErrorMessage, setErrorMessage] = useState('  در حال حاضر شما در هیچ آزمونی ثبت نام نکرده اید!');
+  
   const handleExportPDF = () => {
     const element = document.getElementById("receipt-content");
 
@@ -66,6 +68,9 @@ const Receipt = () => {
       setLoading(false); // دیتا لود شد
     } catch (e) {
       console.error("Error fetching applicant card:", e);
+            setErrorMessage(e.response.data.message)
+
+      
     } finally {
       setLoading(false); // دیتا لود شد
     }
@@ -108,7 +113,7 @@ const Receipt = () => {
     return (
       <div className="d-flex justify-content-center align-items-center vh-100">
         <h4 className="not-found">
-          در حال حاضر شما در هیچ آزمونی ثبت نام نکرده اید!
+    {ErrorMessage}
         </h4>
       </div>
     );

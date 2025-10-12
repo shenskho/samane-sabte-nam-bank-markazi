@@ -2,17 +2,22 @@ import React, { useEffect, useRef, useState } from "react";
 import { BsQrCode } from "react-icons/bs";
 import { FaBookReader, FaCheckCircle } from "react-icons/fa";
 import { RiLockPasswordLine } from "react-icons/ri";
-import { IoClose, IoDocuments, IoReceipt } from "react-icons/io5";
+import {
+  IoClose,
+  IoDocument,
+  IoDocuments,
+  IoDocumentText,
+  IoNewspaperSharp,
+  IoReceipt,
+} from "react-icons/io5";
 import { FaUserPen, FaBars } from "react-icons/fa6";
 import "./ProfileSideBar.scss";
 import { Link } from "react-router";
-import { useModal } from "../../../contexts/ModalContext";
 
 const ProfileSideBar = ({ selectedComponent, setSelectedComponent }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 900);
   const sidebarRef = useRef(null);
-  const { openRepairModal } = useModal();
 
   useEffect(() => {
     const handleResize = () => {
@@ -88,15 +93,12 @@ const ProfileSideBar = ({ selectedComponent, setSelectedComponent }) => {
             تغییر رمز عبور
           </button>
           <button
-  onClick={() => {
+            onClick={() => {
               setSelectedComponent("exams");
               setIsSidebarOpen(false);
             }}
-          
             // onClick={() => showNotAvailableAlert("آزمون‌های من")}
-            className={` ${
-              selectedComponent === "exams" ? "active" : ""
-            }`}
+            className={` ${selectedComponent === "exams" ? "active" : ""}`}
             // disabled
           >
             <FaBookReader />
@@ -116,21 +118,52 @@ const ProfileSideBar = ({ selectedComponent, setSelectedComponent }) => {
             کارت ورود به جلسه
             <span>(آزمون کتبی)</span>
           </button>
+          
           <button
-                   onClick={() => {
-              openRepairModal();
+            onClick={() => {
+              setSelectedComponent("repaireInfo");
               setIsSidebarOpen(false);
             }}
-            className={` ${
+            className={`disabled ${
               selectedComponent === "repaireInfo" ? "active" : ""
             }`}
             // disabled
           >
             <IoReceipt />
-          باجه رفع نقص
+            باجه رفع نقص
             {/* <span className="docNotifNum">1</span> */}
           </button>
-            <button
+
+          <button
+            onClick={() => {
+              setSelectedComponent("resualtCard");
+              setIsSidebarOpen(false);
+            }}
+            className={` ${
+              selectedComponent === "resualtCard" ? "active" : ""
+            }`}
+            // disabled
+          >
+            <IoDocumentText />
+            کارنامه
+            {/* <span className="docNotifNum">1</span> */}
+          </button>
+               <button
+            onClick={() => {
+              setSelectedComponent("complanteInfo");
+              setIsSidebarOpen(false);
+            }}
+            className={`  ${
+              selectedComponent === "complanteInfo" ? "active" : ""
+            }`}
+            // disabled
+          >
+            <IoNewspaperSharp />
+           ثبت درخواست
+            {/* <span className="docNotifNum">1</span> */}
+          </button>
+
+          {/* <button
             onClick={() => showNotAvailableAlert("نتیجه‌ی بررسی مدارک")}
             className={`disabled ${
               selectedComponent === "DocumentReview" ? "active" : ""
@@ -139,8 +172,8 @@ const ProfileSideBar = ({ selectedComponent, setSelectedComponent }) => {
           >
             <IoDocuments />
             نتیجه‌ی بررسی مدارک
-            {/* <span className="docNotifNum">1</span> */}
-          </button>
+            <span className="docNotifNum">1</span>
+          </button> */}
           <button
             onClick={() =>
               showNotAvailableAlert("کارت ورود به جلسه (ارزیابی تکمیلی)")

@@ -1,0 +1,286 @@
+.cart-card-body {
+  background-color: #fff;
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid #414040;
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #333;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    transition: color 0.3s ease;
+  }
+
+  .card-body {
+    // border-bottom: 3px dashed #ccc;
+  }
+  .headerRow {
+    align-items: center;
+    .applicant-code {
+      display: flex;
+      gap: 20px;
+      span {
+        text-align: center;
+        font-weight: 400;
+      }
+    }
+  }
+  .color-white {
+    color: white;
+  }
+  .card-title {
+    text-align: center;
+    background: #3156c4;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    border-bottom: 2px solid #b0a9a9;
+  }
+
+  .card-title-red {
+    text-align: center;
+    background: #ad1313;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    border-bottom: 2px solid #b0a9a9;
+    margin-bottom: 5rem;
+  }
+
+  .header-card {
+    border: none;
+
+    .personal-img-div {
+      img {
+        // border: 2px solid #ccc;
+        border-radius: 10px;
+      }
+    }
+  }
+  .info-div-col {
+    border-bottom: 3px dashed #ccc;
+    padding: 20px 0;
+    &:nth-last-child(1) {
+      border-bottom: none;
+    }
+  }
+}
+.backBtnLink {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+
+  .backBtn {
+    border: none;
+    background: none;
+    background-color: #cccccc;
+    padding: 10px;
+    border-radius: 10px;
+    &:hover {
+      color: #ff0000;
+    }
+  }
+}
+.printBtn {
+  color: white;
+  background-color: #2196f3 !important;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border: 1px solid #2196f3 !important;
+}
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  @page {
+    size: A4 !important;
+    margin: 5mm !important; /* adjust margins */
+  }
+  .receipt-modal,
+  .receipt-modal * {
+    visibility: visible !important;
+  }
+
+  .receipt-modal {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .printBtn,
+  .backBtnLink {
+    display: none !important;
+  }
+}
+
+.mt-05 {
+  margin-top: 0.5rem !important;
+}
+.mt-1 {
+  margin-top: 1rem !important;
+}
+.mt-2 {
+  margin-top: 2rem !important;
+}
+
+.mb-05 {
+  margin-bottom: 0.5rem !important;
+}
+.mb-1 {
+  margin-bottom: 1rem !important;
+}
+.mb-2 {
+  margin-bottom: 2rem !important;
+}
+
+.cart-number-title {
+  font-size: 18px !important;
+  margin-bottom: 13px !important;
+}
+.cart-number-border {
+  border: 2px dashed #383838;
+  border-radius: 10px;
+  font-size: 24px !important;
+  padding-top: 6px !important;
+  padding: 3px;
+}
+
+.exam-title-caption {
+  font-size: 22px !important;
+}
+.text-number-title {
+  font-size: 20px;
+  float: right;
+  margin-top: 1rem;
+}
+.text-number-value {
+  font-size: 20px;
+}
+.content-title {
+  font-size: 16px !important;
+  .content-value {
+    font-size: 16px !important;
+  }
+}
+.content-value {
+  font-weight: bold;
+  font-size: 14px;
+}
+.personal-content-container {
+  border-bottom: 1px solid #868686;
+}
+.border-bottom {
+  border-bottom: 1px solid #868686;
+}
+.finger-print {
+  color: #196cb1;
+  float: left;
+  margin-left: 2rem;
+}
+
+.hint-style {
+  color: rgb(209, 85, 2);
+  font-size: 15px !important;
+}
+.time-container {
+  margin-top: 4px;
+  border-top: 2px solid #868686;
+  //  border-bottom: 2px solid #000 ;
+  padding-top: 5px;
+  padding-bottom: 4px;
+
+  text-align: center;
+  color: #ca1111;
+}
+
+.code-content-container {
+  border-bottom: 1px solid #868686;
+  padding-bottom: 1rem;
+}
+
+.cut-border-contianer {
+  border-top: 2px dashed #383838;
+}
+
+// #receipt-content {
+//   width: 210mm;   /* عرض A4 */
+//   min-height: 297mm; /* ارتفاع A4 */
+//   margin: 0 auto; /* وسط‌چین */
+//   background: white;
+//   padding: 10mm; /* حاشیه داخل صفحه */
+//   box-sizing: border-box;
+// }
+/* این فقط وقتی فعال میشه که pdf-mode روی المنت باشه */
+/* حالت ثابت برای PDF */
+/* حالت ثابت برای PDF */
+#receipt-content.pdf-mode {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: white;
+  padding: 3mm;
+  box-sizing: border-box;
+}
+
+/* جلوی ریسپانسیو شدن رو می‌گیریم */
+#receipt-content.pdf-mode .row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+}
+
+#receipt-content.pdf-mode .col,
+#receipt-content.pdf-mode [class*="col-"] {
+  flex: unset !important;
+  max-width: unset !important;
+  width: auto !important;
+}
+.red-type {
+  color: #d31c1c;
+  font-size: 14px !important;
+}
+
+.tbl-th {
+  // border: 1px solid black;
+  font-size: 15px !important ;
+  stroke-width: 2px;
+}
+
+
+table,
+th,
+td {
+    font-size: 13px !important;
+  border: 1px solid #000 !important;
+  text-align: center !important;
+  border-collapse: collapse !important;
+
+}
+tr{
+    direction: ltr;
+}
+
+.pb-05 {
+  padding-bottom: 0.5rem;
+}
+.pb-1{
+    padding-bottom: 1rem !important;
+}
+.ul-rtl-left-bullets {
+  direction: rtl;
+  text-align: right;
+  list-style-position: outside; // bullets on left
+  list-style-type: disc;
+  padding-right: 1rem;
+}

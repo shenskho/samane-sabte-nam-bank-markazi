@@ -8,8 +8,11 @@ import ChangePassword from "../../pages/ChangePassword/ChangePassword";
 import DocumentReviewResult from "./ProfileSideBar/DocumentReviewResult/DocumentReviewResult";
 import CompletedForm from "../../pages/CompletedForm/CompletedForm";
 
-import ApplicantCard from '../SignUpFormComp/SignUpStepper/ApplicantCart'
-import RepaireInfo from '../ProfileComponents/RepaireInfo'
+import ApplicantCard from "../SignUpFormComp/SignUpStepper/ApplicantCart";
+import RepaireInfo from "../ProfileComponents/RepaireInfo";
+import ResaultCard from "../ProfileComponents/ResultCard";
+import CpmplaneInfo from "../ProfileComponents/cpmplaneInfo";
+
 
 import { Link } from "react-router";
 import Selection from "./ProfileSideBar/Selection/Selection";
@@ -44,14 +47,21 @@ const ProfileMain = ({ selectedComponent }) => {
     case "suggested":
       content = <ExamEntryCopm />;
       break;
-
     case "applicantCart":
       content = <ApplicantCard />;
       break;
-
     case "repaireInfo":
       content = <RepaireInfo />;
       break;
+    case "resualtCard":
+      content = <ResaultCard />;
+      break;
+    case "complanteInfo":
+      content = <CpmplaneInfo />;
+      break;
+
+
+
 
       
     case "news":

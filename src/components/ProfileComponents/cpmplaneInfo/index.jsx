@@ -1,7 +1,16 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./index.scss";
 import { Divider } from "@mui/material";
-import { Row, Col, Collapse, Form, Spinner, Card , Modal, Button } from "react-bootstrap";
+import {
+  Row,
+  Col,
+  Collapse,
+  Form,
+  Spinner,
+  Card,
+  Modal,
+  Button,
+} from "react-bootstrap";
 import { FaChevronDown, FaChevronUp, FaTimes } from "react-icons/fa";
 import { MdOutlineAddPhotoAlternate } from "react-icons/md";
 import Swal from "sweetalert2";
@@ -12,7 +21,6 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import MUIButton from "@mui/material/Button"; // نام گذاشتم MUIButton تا با Buttonِ react-bootstrap تداخل نکنه
 
-
 export default function RequestBox() {
   const [open, setOpen] = useState(false);
   const [formData, setFormData] = useState({ name: "" });
@@ -21,10 +29,15 @@ export default function RequestBox() {
   const [attachFileId, setAttachFileId] = useState(null);
   const [tickets, setTickets] = useState([]); // لیست تیکت‌ها
   const fileInput = useRef(null);
-const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState(null);
   const [varifyData, SetvarifyData] = useState([]);
-    const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
+
+  const [ErrorMessage, setErrorMessage] = useState(
+    "داوطلب گرامی پس از برگزاری آزمون ، ثبت درخواست در دسترس نمیباشد."
+  );
+
   const handleShowTicket = (ticket) => {
     setSelectedTicket(ticket);
     setShowModal(true);
@@ -40,6 +53,7 @@ const [showModal, setShowModal] = useState(false);
 
   // گرفتن لیست تیکت‌های کاربر
   const getApplicantTickets = async (applicantId, nationalCode) => {
+    console.log("alskmdlkaslkn");
     try {
       const response = await axios.get(
         "https://cardapi.iranrtc.ir/api/v1/Ticket/get-applicant-tickets",
@@ -47,6 +61,7 @@ const [showModal, setShowModal] = useState(false);
           params: {
             ApplicantId: applicantId,
             ApplicantNationalCode: nationalCode,
+            Type: 1, // 👈 مقدار Type اضافه شد
           },
           headers: { accept: "*/*", language: 1 },
         }
@@ -71,16 +86,14 @@ const [showModal, setShowModal] = useState(false);
 
   // آپلود فایل و دریافت attachFileId
   const handleFileChange = async (e) => {
-
     const file = e.target.files[0];
     if (!file) return;
 
-
-  if (file.size > 500 * 1024) {
-    alert("حداکثر سایز مجاز برای تصویر 500 کیلوبایت است!");
-    e.target.value = ""; // پاک کردن انتخاب فایل
-    return;
-  }
+    if (file.size > 500 * 1024) {
+      alert("حداکثر سایز مجاز برای تصویر 500 کیلوبایت است!");
+      e.target.value = ""; // پاک کردن انتخاب فایل
+      return;
+    }
 
     setPreview(URL.createObjectURL(file));
 
@@ -117,66 +130,77 @@ const [showModal, setShowModal] = useState(false);
   };
 
   // ثبت تیکت جدید
-  const handleSubmit = async () => {
-    if (!attachFileId) {
-      alert("ابتدا فایل را آپلود کنید.");
-      return;
-    }
+const handleSubmit = async () => {
+  // 🚫 اگر قبلاً یک تیکت وجود دارد، اجازه ثبت مجدد نده
+  if (tickets.length >= 1) {
+    Swal.fire({
+      icon: "warning",
+      title: "شما قبلاً یک درخواست ثبت کرده‌اید",
+      text: "امکان ثبت بیش از یک درخواست وجود ندارد.",
+      confirmButtonText: "باشه",
+    });
+    return;
+  }
 
-    const userdata = localStorage.getItem("user");
-    if (!userdata) return;
+  if (!attachFileId) {
+    alert("ابتدا فایل را آپلود کنید.");
+    return;
+  }
 
-    const parsed = JSON.parse(userdata);
-    const nationalCode = parsed?.UserInfo?.UserNationalCode;
-    const applicantId = parsed?.UserInfo?.UserApplicantRef;
+  const userdata = localStorage.getItem("user");
+  if (!userdata) return;
 
-    const ticketData = {
-      applicantId,
-      applicantNationalCode: nationalCode,
-      applicantDescription: formData.name,
-      attachFileId,
-    };
+  const parsed = JSON.parse(userdata);
+  const nationalCode = parsed?.UserInfo?.UserNationalCode;
+  const applicantId = parsed?.UserInfo?.UserApplicantRef;
 
-    try {
-      const response = await fetch(
-        "https://cardapi.iranrtc.ir/api/v1/Ticket/create-ticket",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json-patch+json",
-            language: "1",
-            accept: "*/*",
-          },
-          body: JSON.stringify(ticketData),
-        }
-      );
-
-      if (!response.ok) throw new Error("Ticket creation failed");
-
-      const data = await response.json();
-      Swal.fire({
-        title: "تیکت شما با موفقیت ارسال شد!",
-        icon: "success",
-        confirmButtonText: "بستن",
-      });
-
-      // ریست فرم
-      setFormData({ name: "" });
-      setPreview(null);
-      setAttachFileId(null);
-      if (fileInput.current) fileInput.current.value = "";
-      setOpen(false);
-
-      // بروزرسانی لیست تیکت‌ها
-      getApplicantTickets(applicantId, nationalCode);
-    } catch (error) {
-      console.error(error);
-      alert("خطا در ایجاد تیکت");
-    }
+  const ticketData = {
+    applicantId,
+    applicantNationalCode: nationalCode,
+    applicantDescription: formData.name,
+    attachFileId,
+    type: 1,
   };
 
+  try {
+    const response = await fetch(
+      "https://cardapi.iranrtc.ir/api/v1/Ticket/create-ticket",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json-patch+json",
+          language: "1",
+          accept: "*/*",
+        },
+        body: JSON.stringify(ticketData),
+      }
+    );
 
-   const getApplicantCard = async (nationalCode,applicantId) => {
+    if (!response.ok) throw new Error("Ticket creation failed");
+
+    const data = await response.json();
+    Swal.fire({
+      title: "تیکت شما با موفقیت ارسال شد!",
+      icon: "success",
+      confirmButtonText: "بستن",
+    });
+
+    // ریست فرم
+    setFormData({ name: "" });
+    setPreview(null);
+    setAttachFileId(null);
+    if (fileInput.current) fileInput.current.value = "";
+    setOpen(false);
+
+    // بروزرسانی لیست تیکت‌ها
+    getApplicantTickets(applicantId, nationalCode);
+  } catch (error) {
+    console.error(error);
+    alert("خطا در ایجاد تیکت");
+  }
+};
+
+  const getApplicantCard = async (nationalCode, applicantId) => {
     try {
       const response = await axios.get(
         "https://cardapi.iranrtc.ir/api/v1/Report/get-applicant-card-info",
@@ -184,7 +208,7 @@ const [showModal, setShowModal] = useState(false);
           params: {
             ExamId: 1,
             ApplicantNationalCode: nationalCode,
-            ApplicantId:applicantId
+            ApplicantId: applicantId,
           },
           headers: {
             Accept: "*/*",
@@ -198,9 +222,10 @@ const [showModal, setShowModal] = useState(false);
       SetvarifyData(response.data.result.item);
       setLoading(false); // دیتا لود شد
     } catch (e) {
-      console.error("Error fetching applicant card:", e);
+      console.error("Error fetching applicant card:", e.response.data.message);
     } finally {
       setLoading(false); // دیتا لود شد
+      // setErrorMessage(' در حال حاضر شما در هیچ آزمونی ثبت نام نکرده اید!')
     }
   };
   useEffect(() => {
@@ -210,31 +235,23 @@ const [showModal, setShowModal] = useState(false);
       const parsed = JSON.parse(userdata);
 
       const nationalCode = parsed?.UserInfo?.UserNationalCode;
-const applicantId = parsed?.UserInfo?.UserApplicantRef;
-      getApplicantCard(nationalCode,applicantId);
+      const applicantId = parsed?.UserInfo?.UserApplicantRef;
+      getApplicantCard(nationalCode, applicantId);
     }
   }, []);
-    if (loading) {
-      return (
-        <div className="d-flex justify-content-center align-items-center vh-100">
-          <Spinner animation="border" role="status" variant="primary">
-            <span className="visually-hidden">در حال بارگذاری...</span>
-          </Spinner>
-        </div>
-      );
-    } else if (varifyData?.length === 0) {
-      return (
-        <div className="d-flex justify-content-center align-items-center vh-100">
-          <h4 className="not-found">
-            در حال حاضر شما در هیچ آزمونی ثبت نام نکرده اید!
-          </h4>
-        </div>
-      );
-    } else
+  if (loading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center vh-100">
+        <Spinner animation="border" role="status" variant="primary">
+          <span className="visually-hidden">در حال بارگذاری...</span>
+        </Spinner>
+      </div>
+    );
+  } else
   return (
     <div className="mt-2 p-2 m-2">
       <div className="d-flex justify-content-center">
-        <h4 className="heder-title">باجه رفع نقص</h4>
+        <h4 className="heder-title"> ثبت درخواست</h4>
       </div>
       <Divider />
 
@@ -242,20 +259,18 @@ const applicantId = parsed?.UserInfo?.UserApplicantRef;
         <Col lg={12}>
           {/* هدر Collapse */}
           <div className="d-flex justify-content-center">
-           <div
-            className="d-flex justify-content-center align-items-center p-2  rounded ticket-btn "
-            style={{ cursor: "pointer" }}
-            onClick={() => setOpen(!open)}
-            aria-controls="request-collapse"
-            aria-expanded={open} >
-
-            <span className="fw-bold">
-              ثبت درخواست {open ? <FaChevronUp /> : <FaChevronDown />}
-            </span>
-
+            <div
+              className="d-flex justify-content-center align-items-center p-2  rounded ticket-btn "
+              style={{ cursor: "pointer" }}
+              onClick={() => setOpen(!open)}
+              aria-controls="request-collapse"
+              aria-expanded={open}
+            >
+              <span className="fw-bold">
+                ثبت درخواست {open ? <FaChevronUp /> : <FaChevronDown />}
+              </span>
+            </div>
           </div>
-          </div>
-       
 
           {/* بدنه Collapse */}
           <Collapse in={open}>
@@ -327,7 +342,7 @@ const applicantId = parsed?.UserInfo?.UserApplicantRef;
           <div className="mt-4">
             <h5 className="text-center mb-2">درخواست های شما</h5>
             {tickets?.length === 0 && <p>هیچ تیکتی یافت نشد.</p>}
-          {[...tickets]?.reverse()?.map((ticket) => (
+            {[...tickets]?.reverse()?.map((ticket) => (
               <Card key={ticket.id} className="m-2 request-card">
                 <Card.Body>
                   <Row>
@@ -361,17 +376,15 @@ const applicantId = parsed?.UserInfo?.UserApplicantRef;
                       md={12}
                       // xs={{ order: 1 }}
                     >
-                 <strong>شرح درخواست: </strong>{" "}
-           <p className="user-requesr">
-            
-                    <p className="mt-1 user-requesr-box">
-                      {ticket.applicantDescription}
-                    </p>{" "}
-                  </p>
+                      <strong>شرح درخواست: </strong>{" "}
+                      <p className="user-requesr">
+                        <p className="mt-1 user-requesr-box">
+                          {ticket.applicantDescription}
+                        </p>{" "}
+                      </p>
                     </Col>
                   </Row>
 
-               
                   <Row>
                     <Col lg={12} className="text-left">
                       <strong
@@ -403,58 +416,63 @@ const applicantId = parsed?.UserInfo?.UserApplicantRef;
             ))}
           </div>
         </Col>
-       <Dialog
-  open={showModal}
-  onClose={handleClose}
-  maxWidth="md"
-  fullWidth
-  BackdropProps={{ style: { backgroundColor: "rgba(0,0,0,0.5)" } }} // بک‌دراپ اطمیناناً نیمه‌شفاف مشکی
->
-  <DialogTitle> <strong>جزئیات درخواست</strong></DialogTitle>
+        <Dialog
+          open={showModal}
+          onClose={handleClose}
+          maxWidth="md"
+          fullWidth
+          BackdropProps={{ style: { backgroundColor: "rgba(0,0,0,0.5)" } }} // بک‌دراپ اطمیناناً نیمه‌شفاف مشکی
+        >
+          <DialogTitle>
+            {" "}
+            <strong>جزئیات درخواست</strong>
+          </DialogTitle>
 
-  <DialogContent dividers>
-    {selectedTicket && (
-      <>
-        <p><strong>کد پیگیری:</strong> {selectedTicket.refCode}</p>
-        <strong>شرح درخواست: </strong>{" "}
-           <p className="user-requesr">
-            
-                    <p className="mt-1 user-requesr-box">
-                      {selectedTicket.applicantDescription}
-                    </p>{" "}
+          <DialogContent dividers>
+            {selectedTicket && (
+              <>
+                <p>
+                  <strong>کد پیگیری:</strong> {selectedTicket.refCode}
+                </p>
+                <strong>شرح درخواست: </strong>{" "}
+                <p className="user-requesr">
+                  <p className="mt-1 user-requesr-box">
+                    {selectedTicket.applicantDescription}
+                  </p>{" "}
+                </p>
+                <p className="operaitor-requesr">
+                  <strong>پاسخ درخواست:</strong>
+                  <br />{" "}
+                </p>
+                <p className=" operaitor-requesr-answare">
+                  {selectedTicket.answerDescription === null
+                    ? "درخواست شما در حال برسی میباشد"
+                    : selectedTicket.answerDescription}
+                </p>
+                {selectedTicket.attachFileId && (
+                  <p>
+                    <strong>فایل ضمیمه: </strong>
+                    <a
+                      href={`https://cardapi.iranrtc.ir/api/v1/File/get-file-as-link?DocumentId=${selectedTicket.attachFileId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      دانلود فایل
+                    </a>
                   </p>
-      <p className="operaitor-requesr">
-                    <strong>پاسخ درخواست:</strong>
-                    <br />{" "}
-                  </p>
-                  <p className=" operaitor-requesr-answare">
-                    {selectedTicket.answerDescription === null
-                      ? "درخواست شما در حال برسی میباشد"
-                      : selectedTicket.answerDescription}
-                  </p> 
-        {selectedTicket.attachFileId && (
-          <p>
-            <strong>فایل ضمیمه: </strong>
-            <a
-              href={`https://cardapi.iranrtc.ir/api/v1/File/get-file-as-link?DocumentId=${selectedTicket.attachFileId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              دانلود فایل
-            </a>
-          </p>
-        )}
-      </>
-    )}
-  </DialogContent>
+                )}
+              </>
+            )}
+          </DialogContent>
 
-  <DialogActions>
-    <MUIButton onClick={handleClose} variant="contained"> <strong>بستن</strong></MUIButton>
-  </DialogActions>
-</Dialog>
-
-
+          <DialogActions>
+            <MUIButton onClick={handleClose} variant="contained">
+              {" "}
+              <strong>بستن</strong>
+            </MUIButton>
+          </DialogActions>
+        </Dialog>
       </Row>
-         </div>
+    </div>
   );
 }
