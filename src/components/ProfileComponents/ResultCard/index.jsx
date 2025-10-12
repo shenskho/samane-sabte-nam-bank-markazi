@@ -46,7 +46,7 @@ const Receipt = () => {
         element.style = "";
       });
   };
-/////////////////////////////////reeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee///////////////
+  /////////////////////////////////reeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee///////////////
 
   const getApplicantCard = async (nationalCode, applicantId) => {
     setLoading(true);
@@ -59,8 +59,19 @@ const Receipt = () => {
       );
 
       const result = response?.data?.result;
+      const avrage =
+        result.generalCourses.reduce(
+          (sum, c) => sum + (parseFloat(c.courseScoreFrom100) || 0),
+          0
+        ) / result.generalCourses.length;
+      console.log(avrage);
       console.log(result);
-      setVarifyData(result);
+      if (avrage !== 0) {
+        setVarifyData(result);
+      } else {
+        setLoading(false);
+        setErrorMessage(" شما در آزمون شرکت نکرده اید.  ");
+      }
     } catch (e) {
       console.error("Error fetching applicant card:", e);
       setErrorMessage(e?.response?.data?.message || "خطا در دریافت اطلاعات");
@@ -119,9 +130,9 @@ const Receipt = () => {
   const final = varifyData.finalSumData || {};
 
   return (
-    <Container fluid className="receipt-modal">
+    <Container fluid className="receipt-modal mt-2">
       <div id="receipt-content">
-        <Container className="cart-card-body position-relative mt-05">
+        <Container className="cart-card-body position-relative ">
           {/* Header */}
           <Card className="header-card">
             <Card.Body className="p-0">
@@ -136,7 +147,7 @@ const Receipt = () => {
 
                 <Col className="d-flex justify-content-center align-items-center">
                   <strong className="text-center exam-title-caption">
-                    کارنامه اعلام نتایج آزمون
+                 کارنامه اعلام نتایج آزمون استخدامی بانک مرکزی جمهوری اسلامی ایران سال 1404
                   </strong>
                 </Col>
 
@@ -144,10 +155,14 @@ const Receipt = () => {
                   <Row className="d-flex justify-content-center">
                     <div className="personal-img-div text-left position-relative">
                       <Image
-                        src={personalImage || "/assets/images/no-image.png"}
+                        src={
+                          personalImage && personalImage.trim() !== ""
+                            ? personalImage
+                            : "/assets/images/no-image.png"
+                        }
                         alt="عکس داوطلب"
                         fluid
-                        style={{ width: "100px", objectFit: "cover" }}
+                        style={{ width: "80px", objectFit: "cover" }}
                       />
 
                       <img
@@ -168,15 +183,15 @@ const Receipt = () => {
           </Card>
 
           {/* اطلاعات داوطلب */}
-          <Row className="border-bottom mb-1 mt-1 pb-1">
+          <Row className="border-bottom mb-05 ">
             <Col lg={12} className="border-bottom  fw-bold">
               اطلاعات داوطلب
             </Col>
 
-            <Col lg={6} className="mt-1">
+            <Col lg={6} >
               شماره داوطلبی: <span>{info.candidateId ?? "-"}</span>
             </Col>
-            <Col lg={6} className="mt-1">
+            <Col lg={6} >
               نام و نام خانوادگی:{" "}
               <span>
                 {info.firstName && info.lastName
@@ -234,8 +249,8 @@ const Receipt = () => {
                       <td>{c.correctAnswers}</td>
                       <td>{c.incorrectAnswers}</td>
                       <td>{c.emptyAnswers}</td>
-                      <td>{c.courseScoreFrom100}</td>
-                      <td className="direction-ltr">{c.sectionWeight}٪</td>
+                      <td className="td-custom">{c.courseScoreFrom100}</td>
+                      <td >{c.sectionWeight}</td>
                     </tr>
                   ))}
 
@@ -247,14 +262,16 @@ const Receipt = () => {
                     <td colSpan="2" className="text-center">
                       {generalCourses.length > 0
                         ? toPersianDigits(
-                           "٪"+  (
-                              generalCourses.reduce(
-                                (sum, c) =>
-                                  sum + (parseFloat(c.courseScoreFrom100) || 0),
-                                0
-                              ) / generalCourses.length
-                            ).toFixed(2)
-                          ) 
+                            "٪" +
+                              (
+                                generalCourses.reduce(
+                                  (sum, c) =>
+                                    sum +
+                                    (parseFloat(c.courseScoreFrom100) || 0),
+                                  0
+                                ) / generalCourses.length
+                              ).toFixed(2)
+                          )
                         : "-"}
                     </td>
                   </tr>
@@ -285,8 +302,8 @@ const Receipt = () => {
                       <td>{c.correctAnswers}</td>
                       <td>{c.incorrectAnswers}</td>
                       <td>{c.emptyAnswers}</td>
-                      <td>{c.courseScoreFrom100}</td>
-                      <td>{c.sectionWeight}٪</td>
+                      <td className="td-custom">{c.courseScoreFrom100}</td>
+                      <td >{c.sectionWeight}</td>
                     </tr>
                   ))}
 
@@ -298,13 +315,15 @@ const Receipt = () => {
                     <td colSpan="2" className="text-center">
                       {specializedCourses.length > 0
                         ? toPersianDigits(
-                          "٪"+  (
-                              specializedCourses.reduce(
-                                (sum, c) =>
-                                  sum + (parseFloat(c.courseScoreFrom100) || 0),
-                                0
-                              ) / specializedCourses.length
-                            ).toFixed(2)
+                            "٪" +
+                              (
+                                specializedCourses.reduce(
+                                  (sum, c) =>
+                                    sum +
+                                    (parseFloat(c.courseScoreFrom100) || 0),
+                                  0
+                                ) / specializedCourses.length
+                              ).toFixed(2)
                           )
                         : "-"}
                     </td>
@@ -314,7 +333,7 @@ const Receipt = () => {
             </Col>
 
             <Col lg={12}>
-              <h6 className="section-title mt-2">عملکرد کلی</h6>
+              <h6 className="section-title">عملکرد کلی</h6>
               <Table bordered size="sm">
                 <thead className="table-light">
                   <tr>
@@ -325,7 +344,14 @@ const Receipt = () => {
                 </thead>
                 <tbody>
                   {overalPerformance.map((item, idx) => (
-                    <tr key={idx} className={idx === overalPerformance.length-1 ?   'table-secondary fw-bold' : ''}>
+                    <tr
+                      key={idx}
+                      className={
+                        idx === overalPerformance.length - 1
+                          ? "table-secondary fw-bold"
+                          : ""
+                      }
+                    >
                       <td>{toPersianDigits(idx + 1)}</td>
                       <td>{item.item1}</td>
                       <td>{toPersianDigits(item.item2)}</td>
@@ -334,7 +360,7 @@ const Receipt = () => {
                 </tbody>
               </Table>
 
-              <Table bordered size="sm" className="mt-2">
+              <Table bordered size="sm" className="">
                 <thead className="table-light">
                   <tr className="table-secondary text-center fw-bold">
                     <th>#</th>
@@ -523,18 +549,18 @@ const Receipt = () => {
                   </p>
                   <p>
                     تذکرخیلی مهم: بر اساس دفترچه آزمون ، مسئولیت ناشی از عدم
-                    رعایت دقیق ظوابط و شرایط اعلام شده در مفاد آگهی و یا ارائه
+                    رعایت دقیق ضوابط و شرایط اعلام شده در مفاد آگهی و یا ارائه
                     مدارک به صورت ناقص در زمان بررسی مدارک ، مصاحبه و گزینش
-                    برعهده داوطلب خواهد بود و محرز گردد داوطلب به اشتباه یا به
-                    عمد اطلاعات خلاف واقع داده و یا فاقد شرایط مندرج در آگهی
-                    باشد ، از انجام مراحل بعدی محروم گردیده و در صورت صدور حکم
-                    استخدامی، حکم مزبور لغو و بلا اثر می شود.
+                    برعهده داوطلب خواهد بود و چنانچه محرز گردد داوطلب به اشتباه
+                    یا به عمد اطلاعات خلاف واقع داده و یا فاقد شرایط مندرج در
+                    آگهی باشد ، از انجام مراحل بعدی محروم گردیده و در صورت صدور
+                    حکم استخدامی، حکم مزبور لغو و بلا اثر می شود.
                   </p>
                   <p>
                     {" "}
                     داوطلبانی که نسبت به مندرجات کارنامه اعتراض دارند، می توانند
-                    با مراجعه به پروفابل خود (بخش اعتراضات) نسبت به ثبت اعتراض
-                    یا درخواست خوداقدام نمایند.
+                    با مراجعه به پروفایل خود (بخش درخواست) نسبت به ثبت اعتراض یا
+                    درخواست خوداقدام نمایند.
                   </p>
                 </ul>
               </fieldset>
