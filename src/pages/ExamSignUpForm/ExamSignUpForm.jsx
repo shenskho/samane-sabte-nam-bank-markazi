@@ -4,7 +4,7 @@ import "./ExamSignUpForm.scss";
 import NavbarTop from "../../components/HomePageComp/NavbarTop/NavbarTop";
 import { IoMdHome } from "react-icons/io";
 import { Link } from "react-router";
-import userData from "../../pages/userData.json";
+// import userData from "../../pages/userData.json";
 const ExamSignUpForm = ({
   title,
   showNavbar = true,
@@ -12,7 +12,7 @@ const ExamSignUpForm = ({
   redirectAfterSubmit,
   mode = "signup",
 }) => {
-  const initialData = mode === "edit" ? userData : {};
+  // const initialData = mode === "edit" ? userData : {};
 
   return (
     <div className="examSignUpForm-Contaner">
@@ -22,7 +22,7 @@ const ExamSignUpForm = ({
         successMessage={successMessage}
         redirectAfterSubmit={redirectAfterSubmit}
         mode={mode}
-        initialData={initialData}
+        // initialData={initialData}
       />
 
       <Link to="/">
