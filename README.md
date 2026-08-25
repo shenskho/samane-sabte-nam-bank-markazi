@@ -1,70 +1,180 @@
-# Getting Started with Create React App
+این پروژه از وسطاش به ما تحویل داده شد و طبق زمان و اتفاقاتی که افتاد فرصت بازنویسی از صفر نبود و باید هرجور که می شد پروژه ای که تقریبا دولوپر های قبلی فقط با هوش مصنوعی و بدون دانش فنی زده بودن و دیگر نمی تونستن توسعه بدهند رو برای ثبت نام هزاران کاربر در سراسر ایران آماده می کردیم.
+# سامانه ثبت‌نام بانک مرکزی
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+یک اپلیکیشن Front-End مبتنی بر React برای پیاده‌سازی فرآیندهای ثبت‌نام، احراز هویت، تکمیل اطلاعات، مدیریت پروفایل و فرآیندهای مرتبط با آزمون و گزارش‌ها.
 
-## Available Scripts
+این پروژه با تمرکز بر ساختاردهی Componentها، ارتباط با REST API، مدیریت وضعیت احراز هویت، فرم‌های چندمرحله‌ای و تجربه کاربری فارسی توسعه داده شده است.
 
-In the project directory, you can run:
+> **Note:** این Repository برای نمایش نمونه‌ای از معماری و پیاده‌سازی Front-End در یک سامانه سازمانی منتشر شده است. اطلاعات حساس، Credentialها و داده‌های واقعی کاربران نباید در نسخه Public پروژه قرار گیرند.
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* 🔐 Login و مدیریت وضعیت Authentication
+* 👤 مدیریت اطلاعات پروفایل کاربر
+* 📝 فرم‌های ثبت‌نام و تکمیل اطلاعات
+* 🔄 ویرایش اطلاعات ثبت‌نام
+* 📋 نمایش و مدیریت اطلاعات آزمون
+* 📊 فرم‌ها و گزارش‌های مرتبط
+* 🔔 نمایش Notificationها
+* 🔑 تغییر و بازیابی رمز عبور
+* 📄 تولید و نمایش خروجی‌های PDF
+* 📱 پشتیبانی از PWA
+* 🧩 ساختار Component-based
+* 🌐 ارتباط با REST API
+* 🗺️ استفاده از داده‌های استان‌ها و شهرها
+* 🎨 رابط کاربری فارسی و RTL
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Tech Stack
 
-### `npm test`
+* React 19
+* React Router
+* Axios
+* TanStack React Query
+* React Hook Form
+* Yup
+* Material UI
+* Bootstrap / React Bootstrap
+* Framer Motion
+* GSAP
+* SweetAlert2
+* React Icons
+* React Multi Date Picker
+* Moment Jalaali
+* jsPDF
+* html2canvas
+* html2pdf.js
+* CRACO
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🏗️ Project Structure
 
-### `npm run build`
+```text
+src/
+├── api/
+│   ├── auth.js
+│   ├── urls.js
+│   └── ...
+├── components/
+├── customHook/
+├── jsonFiles/
+├── pages/
+├── styles/
+├── App.js
+├── AuthContext.jsx
+├── apiService.js
+└── index.js
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Architecture Overview
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+* `components/`
+  Reusable UI components and feature-specific components.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* `pages/`
+  Route-level pages and application screens.
 
-### `npm run eject`
+* `api/`
+  API-related modules and endpoint definitions.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+* `customHook/`
+  Reusable React hooks used across the application.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+* `AuthContext.jsx`
+  Authentication-related state and user session handling.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+* `apiService.js`
+  Axios instances and API communication configuration.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+* `jsonFiles/`
+  Static application data such as province and city information.
 
-## Learn More
+## 🔌 API Integration
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The application uses Axios for communication with backend services and TanStack React Query for handling server-state related operations.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+API endpoints are organized separately from UI components to keep network communication isolated from presentation logic.
 
-### Code Splitting
+For security reasons, production API credentials and private configuration values should be supplied through environment variables and must not be committed to the repository.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🔐 Authentication
 
-### Analyzing the Bundle Size
+Authentication is handled through a dedicated React Context.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The authentication layer is responsible for:
 
-### Making a Progressive Web App
+* Maintaining the current user
+* Restoring the user session
+* Storing authentication-related information
+* Providing authentication state to application components
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+> For production environments, sensitive authentication data should be handled according to the backend security requirements and should never be hard-coded into the source code.
 
-### Advanced Configuration
+## 📱 Responsive & RTL UI
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The application is designed for a Persian-speaking environment and includes RTL-oriented UI considerations.
 
-### Deployment
+The project also contains responsive layouts and reusable UI components for different application sections.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🚀 Getting Started
 
-### `npm run build` fails to minify
+### 1. Clone the repository
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+git clone https://github.com/shenskho/samane-sabte-nam-bank-markazi.git
+cd samane-sabte-nam-bank-markazi
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create an environment file based on the required configuration:
+
+```bash
+cp .env.example .env
+```
+
+Configure the required API endpoints and environment-specific values.
+
+### 4. Start development server
+
+```bash
+npm start
+```
+
+The application will start in development mode.
+
+### 5. Build for production
+
+```bash
+npm run build
+```
+
+## 🔒 Security
+
+Never commit any of the following to the repository:
+
+* API keys
+* Access tokens
+* Passwords
+* Private keys
+* Production credentials
+* Real user information
+* Private backend configuration
+
+Use environment variables for environment-specific configuration.
+
+## 📌 Project Notes
+
+This repository demonstrates Front-End development patterns for an API-driven React application, including component architecture, authentication state, form handling, API integration and reusable UI development.
+
+Backend services are not included in this repository.
+
+## 👨‍💻 Author
+
+**Shenskho**
+
+GitHub: https://github.com/shenskho
